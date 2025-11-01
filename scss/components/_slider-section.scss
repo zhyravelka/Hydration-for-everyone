@@ -1,0 +1,123 @@
+.slider {
+  width: 700px;
+  height: 400px;
+  margin: 50px auto;
+  position: relative;
+}
+
+.slider img {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border: 8px solid #fff;
+  border-radius: 6px;
+  left: -40px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  transition: all .5s ease-in-out;
+}
+
+.slider img:target {
+  opacity: 1;
+  left: 0;
+}
+
+img#slide5 {
+  opacity: 1; 
+  left: 0;
+}
+
+.slider img:not(:target), img:target ~ img#slide5 {
+  opacity: 0;
+  left: -40px;
+}
+
+ul {
+    position: absolute;
+    width: 100%;
+    text-align: center;
+    bottom: -65px;
+    padding: 0;
+}
+
+ul li {
+   display: inline-block;
+   margin: 0 .3em;
+}
+
+ul li a {
+  margin: 0;
+  text-indent: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;  
+  background: #ccc;
+  transition: all 0.3s ease;
+}
+
+ul li a:hover {
+  background: #1E8CBE;
+  transform: scale(1.2);
+}
+
+/* При ховері на навігацію, всі кругі стають сірими */
+ul:hover li a {
+  background: #ccc;
+}
+
+ul:hover li a:hover {
+  background: #1E8CBE;
+  transform: scale(1.2);
+}
+
+a[href="#slide5"] {
+  background: #1E8CBE;
+}
+
+/* При ховері на ul, слайд 5 за замовчуванням також стає сірим */
+ul:hover a[href="#slide5"] {
+  background: #ccc;
+}
+
+ul:hover a[href="#slide5"]:hover {
+  background: #1E8CBE;
+}
+
+#slide1:target ~ ul li a[href="#slide1"],
+#slide2:target ~ ul li a[href="#slide2"],
+#slide3:target ~ ul li a[href="#slide3"],
+#slide4:target ~ ul li a[href="#slide4"],
+#slide5:target ~ ul li a[href="#slide5"] {
+  background: #1E8CBE;
+}
+
+/* При ховері в активному стані, всі кругі стають сірими */
+#slide1:target ~ ul:hover li a,
+#slide2:target ~ ul:hover li a,
+#slide3:target ~ ul:hover li a,
+#slide4:target ~ ul:hover li a,
+#slide5:target ~ ul:hover li a {
+  background: #ccc;
+}
+
+/* При ховері на конкретний круг, він стає синім */
+#slide1:target ~ ul:hover li a:hover,
+#slide2:target ~ ul:hover li a:hover,
+#slide3:target ~ ul:hover li a:hover,
+#slide4:target ~ ul:hover li a:hover,
+#slide5:target ~ ul:hover li a:hover {
+  background: #1E8CBE;
+  transform: scale(1.2);
+}
+
+#slide1:target ~ ul li a[href="#slide5"],
+#slide2:target ~ ul li a[href="#slide5"],
+#slide3:target ~ ul li a[href="#slide5"],
+#slide4:target ~ ul li a[href="#slide5"]{
+  background: #ccc;
+}
+

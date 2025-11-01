@@ -1,0 +1,523 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #ffffff;
+}
+
+.header {
+  background-color: #0066cc;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: bold;
+}
+
+.main-nav {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+}
+
+.nav-link {
+  color: white;
+  text-decoration: none;
+  padding: 8px 16px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+  font-weight: 500;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+.hero-section {
+  background-color: #ffffff;
+  padding: 0;
+  margin-bottom: 20px;
+  width: 100%;
+}
+
+.hero-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-placeholder img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  -o-object-position: center;
+     object-position: center;
+  max-width: 1000px;
+}
+
+.main-content {
+  max-width: 1050px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.intro-section {
+  background-color: #ffffff;
+}
+
+.intro-section p {
+  margin-bottom: 15px;
+  font-size: 14px;
+  text-align: justify;
+}
+
+.quote-section {
+  background-color: #888;
+  color: #ffffff;
+  padding: 30px;
+  text-align: center;
+  font-style: italic;
+  font-size: 18px;
+}
+
+.refresh-section,
+.hydration-everyone {
+  display: flex;
+  gap: 20px;
+  background-color: #ffffff;
+  padding-top: 20px;
+}
+
+.refresh-section:nth-child(even) {
+  flex-direction: row-reverse;
+}
+
+.image-gallery.two-columns,
+.hydration-everyone.two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  align-items: stretch;
+}
+
+.image-gallery.two-columns:nth-child(even),
+.hydration-everyone.two-columns:nth-child(even) {
+  flex-direction: unset;
+}
+
+.hydration-everyone.two-columns .text-content {
+  padding: 0;
+}
+
+.image-gallery.two-columns .image-placeholder,
+.hydration-everyone.two-columns .image-placeholder {
+  width: 100%;
+  height: 260px;
+  min-height: 260px;
+  max-height: 260px;
+}
+
+.text-content h2 {
+  margin-bottom: 15px;
+  color: #333;
+}
+
+.text-content p {
+  margin-bottom: 12px;
+  font-size: 14px;
+  text-align: justify;
+}
+
+.image-placeholder {
+  margin-top: 20px;
+  max-width: 500px;
+  max-height: 300px;
+}
+
+.image-placeholder img {
+  width: 100%;
+  height: 100%;
+  -o-object-position: center;
+     object-position: center;
+}
+
+.slider {
+  width: 700px;
+  height: 400px;
+  margin: 50px auto;
+  position: relative;
+}
+
+.slider img {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 400px;
+  -o-object-fit: cover;
+     object-fit: cover;
+  border: 8px solid #fff;
+  border-radius: 6px;
+  left: -40px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  transition: all 0.5s ease-in-out;
+}
+
+.slider img:target {
+  opacity: 1;
+  left: 0;
+}
+
+img#slide5 {
+  opacity: 1;
+  left: 0;
+}
+
+.slider img:not(:target), img:target ~ img#slide5 {
+  opacity: 0;
+  left: -40px;
+}
+
+ul {
+  position: absolute;
+  width: 100%;
+  text-align: center;
+  bottom: -65px;
+  padding: 0;
+  z-index: 10;
+}
+
+ul li {
+  display: inline-block;
+  margin: 0 0.3em;
+}
+
+ul li a {
+  margin: 0;
+  text-indent: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  display: block;
+  height: 15px;
+  width: 15px;
+  border-radius: 50%;
+  background: #ccc;
+  transition: all 0.3s ease;
+}
+
+ul li a:hover {
+  background: #1E8CBE;
+  transform: scale(1.2);
+}
+
+/* При ховері на будь-який круг, всі інші стають сірими */
+ul:hover li a {
+  background: #ccc;
+}
+
+ul:hover li a:hover {
+  background: #1E8CBE;
+  transform: scale(1.2);
+}
+
+a[href="#slide1"] {
+  background: #1E8CBE;
+}
+
+/* При ховері на ul, слайд 5 за замовчуванням також стає сірим */
+ul:hover a[href="#slide5"] {
+  background: #ccc;
+}
+
+ul:hover a[href="#slide5"]:hover {
+  background: #1E8CBE;
+}
+
+#slide1:target ~ ul li a[href="#slide1"],
+#slide2:target ~ ul li a[href="#slide2"],
+#slide3:target ~ ul li a[href="#slide3"],
+#slide4:target ~ ul li a[href="#slide4"],
+#slide5:target ~ ul li a[href="#slide5"] {
+  background: #1E8CBE;
+}
+
+/* При ховері на активному стані, всі інші кругі стають сірими */
+#slide1:target ~ ul:hover li a {
+  background: #ccc;
+}
+
+#slide2:target ~ ul:hover li a {
+  background: #ccc;
+}
+
+#slide3:target ~ ul:hover li a {
+  background: #ccc;
+}
+
+#slide4:target ~ ul:hover li a {
+  background: #ccc;
+}
+
+#slide5:target ~ ul:hover li a {
+  background: #ccc;
+}
+
+/* При ховері на конкретний круг, він стає синім */
+#slide1:target ~ ul:hover li a:hover,
+#slide2:target ~ ul:hover li a:hover,
+#slide3:target ~ ul:hover li a:hover,
+#slide4:target ~ ul:hover li a:hover,
+#slide5:target ~ ul:hover li a:hover {
+  background: #1E8CBE;
+  transform: scale(1.2);
+}
+
+#slide1:target ~ ul li a[href="#slide5"],
+#slide2:target ~ ul li a[href="#slide5"],
+#slide3:target ~ ul li a[href="#slide5"],
+#slide4:target ~ ul li a[href="#slide5"] {
+  background: #ccc;
+}
+
+.call-to-action {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.call-to-action h2 {
+  font-size: 24px;
+  color: #333;
+  padding-top: 20px;
+}
+
+/* Screen reader only content */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* Footer styling */
+.footer {
+    background-color: #0066cc;
+    color: white;
+    text-align: center;
+    padding: 30px 20px;
+    margin-top: 50px;
+}
+
+.footer-content {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.footer nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.footer nav li {
+    margin: 0;
+}
+
+.footer nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+.footer nav a:hover,
+.footer nav a:focus {
+    color: #ffcc00;
+    text-decoration: underline;
+}
+
+.footer p {
+    margin: 0;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+.footer p span {
+    display: block;
+    margin-top: 5px;
+    font-style: italic;
+    opacity: 0.8;
+}
+
+
+
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .header {
+    padding: 15px;
+    flex-direction: column;
+    gap: 15px;
+    text-align: center;
+  }
+  
+  .main-nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  
+  .nav-link {
+    font-size: 14px;
+    padding: 6px 12px;
+  }
+  
+  .header h1 {
+    font-size: 28px;
+    margin-left: 20px;
+    text-align: center;
+  }
+  .hero-placeholder img {
+    max-width: none;
+  }
+  .main-content {
+    padding: 0 15px;
+  }
+  .intro-section h2 {
+    font-size: 20px;
+    margin-bottom: 15px;
+  }
+  .intro-section p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .refresh-section,
+  .image-gallery,
+  .hydration-everyone {
+    flex-direction: column !important;
+  }
+  .refresh-section:nth-child(even) {
+    flex-direction: column !important;
+  }
+  .text-content h2 {
+    font-size: 18px;
+    margin-bottom: 12px;
+  }
+  .text-content p {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+  .image-gallery.two-columns,
+  .hydration-everyone.two-columns {
+    grid-template-columns: 1fr;
+    gap: 15px;
+  }
+  .image-placeholder {
+    width: 100%;
+    height: 260px;
+    margin: 10px auto;
+    display: block;
+  }
+  .slider {
+    width: 90%;
+    height: 250px;
+    margin: 30px auto;
+  }
+  .slider img {
+    height: 250px;
+    border: 4px solid #fff;
+    left: -20px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  }
+  .slider img:target {
+    left: 0;
+  }
+  .slider img:not(:target), img:target ~ img#slide5 {
+    left: -20px;
+  }
+  ul {
+    bottom: -45px;
+  }
+  ul li a {
+    height: 12px;
+    width: 12px;
+  }
+  .call-to-action {
+    padding: 15px;
+  }
+  .call-to-action h2 {
+    font-size: 20px;
+    padding-top: 15px;
+  }
+  .footer {
+    padding: 30px 15px;
+  }
+  .footer p {
+    font-size: 14px;
+  }
+}
+/* Tablet responsive design */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .slider {
+    width: 95%;
+    height: 320px;
+    margin: 40px auto;
+  }
+  .slider img {
+    height: 320px;
+    border: 6px solid #fff;
+    left: -30px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.18);
+  }
+  .slider img:target {
+    left: 0;
+  }
+  .slider img:not(:target), img:target ~ img#slide5 {
+    left: -30px;
+  }
+  ul {
+    bottom: -55px;
+  }
+  ul li a {
+    height: 14px;
+    width: 14px;
+  }
+  .header h1 {
+    font-size: 32px;
+    text-align: center;
+    margin: 0;
+  }
+  .main-content {
+    padding: 0 25px;
+  }
+}

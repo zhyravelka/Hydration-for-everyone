@@ -1,0 +1,62 @@
+
+.refresh-section,
+
+.hydration-everyone {
+    display: flex;
+    gap: 20px;
+    background-color: #ffffff;
+    padding-top: 20px;
+}
+
+.refresh-section:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.image-gallery.two-columns,
+.hydration-everyone.two-columns {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    align-items: stretch;
+}
+
+.image-gallery.two-columns:nth-child(even),
+.hydration-everyone.two-columns:nth-child(even) {
+    flex-direction: unset;
+}
+
+.hydration-everyone.two-columns .text-content {
+    padding: 0;
+}
+
+.image-gallery.two-columns .image-placeholder,
+.hydration-everyone.two-columns .image-placeholder {
+    width: 100%;
+    height: 260px;
+    min-height: 260px;
+    max-height: 260px;
+}
+
+
+.text-content h2 {
+    margin-bottom: 15px;
+    color: #333;
+}
+
+.text-content p {
+    margin-bottom: 12px;
+    font-size: 14px;
+    text-align: justify;
+}
+
+.image-placeholder {
+    margin-top: 20px;
+    max-width: 500px;
+    max-height: 300px;
+}
+
+.image-placeholder img {
+    width: 100%;
+    height: 100%;
+    object-position: center;
+}

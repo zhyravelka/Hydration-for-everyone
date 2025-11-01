@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nestle Active Life - Components Library</title>
+    <meta name="description" content="UI Components library for Nestle Active Life website">
+    <link rel="stylesheet" href="./scss/main.css">
+    <link rel="stylesheet" href="./scss/components.css">
+</head>
+<body>
+    <!-- Admin Panel -->
+    <div class="admin-panel" id="adminPanel">
+        <div class="admin-header">
+            <h2>📝 Admin Panel - Add News</h2>
+            <button class="toggle-admin" onclick="toggleAdminPanel()">🔧</button>
+        </div>
+        <form class="admin-form" id="newsForm">
+            <div class="form-group">
+                <label for="newsTitle">News Title:</label>
+                <input type="text" id="newsTitle" placeholder="Enter news title..." required>
+            </div>
+            <div class="form-group">
+                <label for="newsContent">News Content:</label>
+                <textarea id="newsContent" rows="4" placeholder="Enter news content..." required></textarea>
+            </div>
+            <div class="form-group">
+                <label for="newsImage">Image URL:</label>
+                <input type="url" id="newsImage" placeholder="https://example.com/image.jpg">
+            </div>
+            <div class="form-group">
+                <label for="newsCategory">Category:</label>
+                <select id="newsCategory">
+                    <option value="hydration">Hydration</option>
+                    <option value="sports">Sports</option>
+                    <option value="nutrition">Nutrition</option>
+                    <option value="tour-de-france">Tour de France</option>
+                </select>
+            </div>
+            <button type="submit" class="btn-primary">📤 Add News</button>
+        </form>
+    </div>
+
+    <header class="header">
+        <h1>Nestle Active Life - Components Library</h1>
+        <nav>
+            <a href="index.html" class="btn-secondary">← Back to Main</a>
+        </nav>
+    </header>
+
+    <main class="components-main">
+        <!-- News Display Section -->
+        <section class="component-frame">
+            <header class="component-header">
+                <h2>📰 Latest News</h2>
+                <p>Dynamic news added via admin panel</p>
+            </header>
+            <div class="component-content">
+                <div class="news-grid" id="newsGrid">
+                    <!-- News items will be dynamically added here -->
+                    <div class="news-item sample">
+                        <img src="./image/sports-and-water.jfif" alt="Sample news image">
+                        <div class="news-content">
+                            <span class="news-category">hydration</span>
+                            <h3>Sample News Title</h3>
+                            <p>This is a sample news item to show the structure. Real news will be added via admin panel.</p>
+                            <time datetime="2025-11-01">November 1, 2025</time>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Button Components -->
+        <section class="component-frame">
+            <header class="component-header">
+                <h2>Button Components</h2>
+                <p>Various button styles used across the website</p>
+            </header>
+            <div class="component-content">
+                <div class="component-grid">
+                    <button class="btn-primary">Primary Button</button>
+                    <button class="btn-secondary">Secondary Button</button>
+                    <button class="btn-success">Success Button</button>
+                    <button class="btn-warning">Warning Button</button>
+                    <button class="btn-danger">Danger Button</button>
+                    <button class="btn-outline">Outline Button</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Card Components -->
+        <section class="component-frame">
+            <header class="component-header">
+                <h2>Card Components</h2>
+                <p>Card layouts for content display</p>
+            </header>
+            <div class="component-content">
+                <div class="cards-grid">
+                    <div class="card">
+                        <img src="./image/water.jpg" alt="Water card">
+                        <div class="card-content">
+                            <h3>Hydration Card</h3>
+                            <p>Essential information about staying hydrated during exercise.</p>
+                            <button class="btn-primary">Learn More</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="./image/natural-water.jpg" alt="Natural water">
+                        <div class="card-content">
+                            <h3>Natural Water</h3>
+                            <p>Pure natural water sources for optimal health benefits.</p>
+                            <button class="btn-secondary">Discover</button>
+                        </div>
+                    </div>
+                    <div class="card">
+                        <img src="./image/friends-water.jpg" alt="Friends with water">
+                        <div class="card-content">
+                            <h3>Social Hydration</h3>
+                            <p>Staying hydrated together with friends and family.</p>
+                            <button class="btn-success">Join Us</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Components -->
+        <section class="component-frame">
+            <header class="component-header">
+                <h2>Form Components</h2>
+                <p>Input fields and form elements</p>
+            </header>
+            <div class="component-content">
+                <form class="sample-form">
+                    <div class="form-group">
+                        <label for="sampleInput">Text Input:</label>
+                        <input type="text" id="sampleInput" placeholder="Enter text...">
+                    </div>
+                    <div class="form-group">
+                        <label for="sampleEmail">Email Input:</label>
+                        <input type="email" id="sampleEmail" placeholder="your@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="sampleSelect">Select Dropdown:</label>
+                        <select id="sampleSelect">
+                            <option>Option 1</option>
+                            <option>Option 2</option>
+                            <option>Option 3</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="sampleTextarea">Textarea:</label>
+                        <textarea id="sampleTextarea" rows="3" placeholder="Enter longer text..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">Submit Form</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Slider Component -->
+        <section class="component-frame">
+            <header class="component-header">
+                <h2>Slider Component</h2>
+                <p>Image slider with navigation controls</p>
+            </header>
+            <div class="component-content">
+                <div class="mini-slider">
+                    <img src="./image/water.jpg" alt="Slider image 1" id="miniSlide1">
+                    <img src="./image/natural-water.jpg" alt="Slider image 2" id="miniSlide2">
+                    <img src="./image/friends-water.jpg" alt="Slider image 3" id="miniSlide3">
+                    <nav>
+                        <ul>
+                            <li><a href="#miniSlide1">1</a></li>
+                            <li><a href="#miniSlide2">2</a></li>
+                            <li><a href="#miniSlide3">3</a></li>
+                        </ul>
+                    </nav>
+                </div>
+            </div>
+        </section>
+
+        <!-- Typography Components -->
+        <section class="component-frame">
+            <header class="component-header">
+                <h2>Typography Components</h2>
+                <p>Text styles and headings</p>
+            </header>
+            <div class="component-content">
+                <h1>Heading 1 - Main Title</h1>
+                <h2>Heading 2 - Section Title</h2>
+                <h3>Heading 3 - Subsection</h3>
+                <h4>Heading 4 - Minor Heading</h4>
+                <p><strong>Bold paragraph text</strong> with <em>italic emphasis</em> and <a href="#">inline links</a>.</p>
+                <blockquote>
+                    "This is a sample blockquote component used for important quotes and testimonials."
+                </blockquote>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <p>&copy; 2025 Nestle Active Life - Components Library</p>
+        </div>
+    </footer>
+
+    <script src="./js/components.js"></script>
+</body>
+</html>
